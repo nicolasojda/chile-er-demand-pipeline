@@ -29,8 +29,10 @@
 - Encoding is correct (e.g. "Ñuble" displays fine) → missing accents/ñ are source issues.
 - `GlosaCausa` has prefixes like " - " → likely indicates a cause hierarchy (risk of double counting).
 
+- - `Total` = sum of the 5 age-group columns in 100% of rows (0 mismatches); all count columns convert cleanly to integer (0 non-numeric values).
+
 ## Pending checks
 - [X] Duplicates on facility + date + cause
-- [ ] Nulls and empty strings in key columns
-- [ ] Cause hierarchy (risk of double counting)
-- [ ] Does `Total` equal the sum of age-group columns?
+- [X] Nulls and empty strings in key columns
+- [X] Cause hierarchy (risk of double counting)
+- [X] Does `Total` equal the sum of age-group columns?
