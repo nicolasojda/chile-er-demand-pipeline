@@ -1,6 +1,6 @@
 # Requirements
 
-> Status: draft v1. Items marked *(hypothesis)* will be validated against the real data in DE-002.
+> Status: v1.1. Grain validated in DE-002. Remaining *(hypothesis)* items will be validated during profiling.
 
 ## Stakeholder and decision
 **Stakeholder:** Deputy Director of Healthcare Management of a regional Health Service (Magallanes focus).
@@ -20,17 +20,18 @@
 - **Year-over-year change (%)** for the same week → Q2, Q4
 
 ## Dimensions
-- **Facility:** code, name, type (hospital, SAR, SAPU, SUR), commune, region *(type and location via the DEIS facilities catalog)*
-- **Time:** year, epidemiological week
-- **Cause:** total, respiratory (and its subtypes), other groups *(hypothesis)*
-- **Age group:** e.g. <1, 1–4, 5–14, 15–64, 65+ *(hypothesis)*
+- **Facility:** code, name, type, commune, region, health service (dependency). Included in the source file.
+- **Time:** date, year, epidemiological week
+- **Cause:** 40 distinct causes. Hierarchy between them to be validated *(hypothesis)*.
+- **Age group:** <1, 1–4, 5–14, 15–64, 65+ (delivered as columns in the source)
 
 ## Grain
-*(hypothesis)* One row = number of ER visits **for one facility, in one epidemiological week, for one cause, for one age group**.
-The source is already aggregated, so our grain cannot be finer than that.
+**Source (validated in DE-002):** one row = ER visits for one facility, on one day, for one cause, with age groups as columns (wide format).
+**Target (after unpivot in Silver):** one row = ER visits for one facility, on one day, for one cause, for one age group.
+Weekly metrics are derived by aggregating daily rows.
 
 ## Freshness
-**Weekly.** Staffing decisions take weeks to execute, so daily data would not change the decision. The pipeline must also handle **revisions**: the source may update recent weeks after first publication.
+**Weekly.** Staffing decisions take weeks to execute, so daily refreshes would not change the decision. The pipeline must also handle **revisions**: the source may update recent data after first publication.
 
 ## Out of scope
 - Patient-level analysis (the data is aggregated and de-identified).
