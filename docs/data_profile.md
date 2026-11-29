@@ -25,9 +25,12 @@
 - `fecha` is text in `dd/mm/yyyy` format → parse as date (style 103); text MIN/MAX is unreliable.
 - `semana` is text → cast to int before comparing (text MAX returned 9 instead of 52).
 - Import wizard inferred `tinyint` (0–255) for counts → would break on large facilities. Raw layer loaded as nvarchar; types enforced later.
+- - **Exact duplicates:** 29 facility+date+cause combinations appear twice, with identical rows (58 rows involved) → deduplicate in Silver + uniqueness test in dbt.
+- Encoding is correct (e.g. "Ñuble" displays fine) → missing accents/ñ are source issues.
+- `GlosaCausa` has prefixes like " - " → likely indicates a cause hierarchy (risk of double counting).
 
 ## Pending checks
-- [ ] Duplicates on facility + date + cause
+- [X] Duplicates on facility + date + cause
 - [ ] Nulls and empty strings in key columns
 - [ ] Cause hierarchy (risk of double counting)
 - [ ] Does `Total` equal the sum of age-group columns?
