@@ -1,5 +1,4 @@
 
-
 # Chile ER Demand Pipeline
 
 End-to-end data engineering pipeline that ingests public emergency room (ER) data
@@ -8,8 +7,19 @@ ER demand by facility and plan staffing ahead of the winter peak.
 
 **Stack:** Python · Databricks · PySpark · Delta Lake · dbt · SQL
 
-**Status:** In progress: requirements phase.
+**Status:** 🚧 In progress: data modeling phase.
 
 ## Data source
 [DEIS MINSAL Open Data](https://deis.minsal.cl/#datosabiertos), emergency care records
 (Atenciones de Urgencia). Public, aggregated and de-identified data.
+
+## Documentation
+- [Requirements](docs/requirements.md)
+- [Data profile](docs/data_profile.md)
+
+## Data model
+Star schema for the Gold layer:
+
+![Star schema](docs/model.png)
+
+Source: [docs/model.dbml](docs/model.dbml)
