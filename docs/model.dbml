@@ -4,7 +4,7 @@ Table dim_establecimiento {
   Glosatipoestablecimiento varchar
    NombreDependencia varchar
    CodigoDependencia int 
-     GlosaTipoCampaña varchar
+     GlosaTipoCampana varchar
   GlosaTipoAtencion varchar 
    
 }
@@ -45,6 +45,6 @@ Table dim_tiempo{
   idtiempo int [pk]
 fecha DATE
 semana int
-año date 
+anio int 
 mes int
 }
