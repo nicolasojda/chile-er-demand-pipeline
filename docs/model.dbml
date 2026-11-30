@@ -1,0 +1,50 @@
+Table dim_establecimiento {
+  IdEstablecimiento varchar [pk]         
+  Nestablecimiento  varchar         
+  Glosatipoestablecimiento varchar
+   NombreDependencia varchar
+   CodigoDependencia int 
+     GlosaTipoCampaña varchar
+  GlosaTipoAtencion varchar 
+   
+}
+
+Table fact_er_visits {
+atenciones INT
+IdEstablecimiento varchar [ref: > dim_establecimiento.IdEstablecimiento]
+IdCausa int [ref: > dim_Causas.IdCausa]
+ CodigoComuna  int [ref: > dim_localidad. CodigoComuna]
+  idEdad int [ref: > dim_edad.idEdad]
+   idtiempo int [ref: > dim_tiempo.idtiempo]
+}
+
+
+Table dim_localidad {
+  CodigoRegion int        
+  NombreRegion  varchar          
+  NombreComuna varchar
+  CodigoComuna int  [pk]  
+   
+}
+
+
+Table dim_Causas{
+  IdCausa int [pk]          
+  GlosaCausa  varchar  
+  nivel_causa varchar       
+ grupo_causa  varchar
+ es_atencion_urgencia boolean
+}
+
+Table dim_edad{
+  idEdad int [pk]
+grupo_edad varchar
+
+}
+Table dim_tiempo{
+  idtiempo int [pk]
+fecha DATE
+semana int
+año date 
+mes int
+}
