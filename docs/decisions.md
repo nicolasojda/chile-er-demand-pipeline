@@ -44,3 +44,18 @@ Key design decisions for this project, recorded as ADRs (Architecture Decision R
 - ✅ No information is lost: `SUM(atenciones)` across age groups reproduces the original `Total` exactly.
 - ✅ One measure, one meaning: no risk of mixing totals with age-group values.
 - ⚠️ If a future file contains rows where `Total` ≠ sum of age groups (e.g. visits with no age recorded), those visits would be lost. → A data quality test compares `Total` against the sum of age groups on every load, before the column is dropped.
+
+## D-004: Create a dedicated catalog for the project
+
+**Context:** Databricks Free Edition provides a default `workspace` catalog and also allows creating new catalogs. The project needs three medallion layers (Bronze, Silver, Gold).
+
+**Decision:** Create a dedicated catalog, `er_demand`, with one schema per layer: `er_demand.bronze`, `er_demand.silver`, `er_demand.gold`. Created with an idempotent SQL script (`setup/01_create_catalog.sql`).
+
+**Alternatives considered:**
+- **Use the default `workspace` catalog with `bronze`/`silver`/`gold` schemas:** simplest, but a second project in the same account would have to share those schemas, mixing tables from different projects.
+- **Use a single schema with layer prefixes (e.g. `bronze_urgencias`, `gold_fact_er_visits`):** permissions would have to be managed table by table; a single mistake could expose raw data to end users who should only see Gold.
+
+**Consequences:**
+- ✅ Full isolation: each project lives in its own catalog, table names show the project and layer, and the whole catalog can be dropped without affecting anything else.
+- ✅ Permissions can be granted per layer (e.g. end users read `gold` only).
+- ⚠️ Creating catalogs requires elevated permissions. In a company environment, the catalog may need to be requested from a platform administrator.
