@@ -1,0 +1,6 @@
+
+CREATE CATALOG IF NOT EXISTS er_demand;
+
+CREATE SCHEMA IF NOT EXISTS er_demand.bronze;
+CREATE SCHEMA IF NOT EXISTS er_demand.silver;
+CREATE SCHEMA IF NOT EXISTS er_demand.gold;
