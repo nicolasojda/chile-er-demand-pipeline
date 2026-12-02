@@ -5,3 +5,10 @@ CREATE CATALOG IF NOT EXISTS er_demand;
 CREATE SCHEMA IF NOT EXISTS er_demand.bronze;
 CREATE SCHEMA IF NOT EXISTS er_demand.silver;
 CREATE SCHEMA IF NOT EXISTS er_demand.gold;
+
+
+
+
+
+
+CREATE VOLUME IF NOT EXISTS er_demand.bronze.deis_raw_files;
