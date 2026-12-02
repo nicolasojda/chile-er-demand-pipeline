@@ -17,6 +17,7 @@ ER demand by facility and plan staffing ahead of the winter peak.
 - [Requirements](docs/requirements.md)
 - [Data profile](docs/data_profile.md)
 - [Decision log](docs/decisions.md)
+- [Architecture](docs/architecture.md)
 
 ## Data model
 Star schema for the Gold layer:
