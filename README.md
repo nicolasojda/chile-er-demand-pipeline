@@ -19,6 +19,9 @@ ER demand by facility and plan staffing ahead of the winter peak.
 - [Data profile](docs/data_profile.md)
 - [Decision log](docs/decisions.md)
 - [Architecture](docs/architecture.md)
+- ## Code
+- [setup/](setup/): SQL scripts to create the catalog, schemas and volume
+- [ingestion/](ingestion/): idempotent DEIS downloader
 
 ## Data model
 Star schema for the Gold layer:
