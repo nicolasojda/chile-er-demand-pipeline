@@ -7,8 +7,7 @@ ER demand by facility and plan staffing ahead of the winter peak.
 
 **Stack:** Python · Databricks · PySpark · Delta Lake · dbt · SQL
 
-**Status:** 🚧 In progress: ingestion (Bronze layer).
-
+**Status:** 🚧 In progress: transformation (Silver layer).
 
 ## Data source
 [DEIS MINSAL Open Data](https://deis.minsal.cl/#datosabiertos), emergency care records
@@ -22,7 +21,7 @@ ER demand by facility and plan staffing ahead of the winter peak.
    ## Code
 - [setup/](setup/): SQL scripts to create the catalog, schemas and volume
 - [ingestion/](ingestion/): idempotent DEIS downloader
-
+- [ingestion/load_bronze.py](ingestion/load_bronze.py): extracts the ZIPs and loads the Bronze table
 ## Data model
 Star schema for the Gold layer:
 
