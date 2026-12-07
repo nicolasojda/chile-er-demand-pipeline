@@ -7,7 +7,8 @@ ER demand by facility and plan staffing ahead of the winter peak.
 
 **Stack:** Python · Databricks · PySpark · Delta Lake · dbt · SQL
 
-**Status:** 🚧 In progress: data modeling phase.
+**Status:** 🚧 In progress: ingestion (Bronze layer).
+
 
 ## Data source
 [DEIS MINSAL Open Data](https://deis.minsal.cl/#datosabiertos), emergency care records
