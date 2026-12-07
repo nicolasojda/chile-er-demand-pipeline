@@ -36,3 +36,17 @@
 - [X] Nulls and empty strings in key columns
 - [X] Cause hierarchy (risk of double counting)
 - [X] Does `Total` equal the sum of age-group columns?
+
+      ## File format (validated)
+- One CSV per yearly ZIP (e.g. `AtencionesUrgencia2024.csv`), ~1.5 GB uncompressed
+- Separator: `;` (semicolon)
+- Encoding: Latin-1 (ISO-8859-1)
+- First line is a header with column names
+- Spark row count for 2024 (8,973,229) matches the SQL Server load → file is read completely
+
+## Multi-year checks (2023–2025)
+- [x] Headers are identical across 2023, 2024 and 2025 (same 21 columns, same order) → safe to combine.
+- [x] 2023 ZIP is ~3x larger than 2024/2025 (132 MB vs ~50 MB): explained. Uncompressed CSVs are similar (2023: 1,525 MB; 2024: 1,534 MB); only the compression ratio differs (~11x vs ~32x).
+- 2023 file is not sorted (first row is July, a SAPU in Osorno); 2024 and 2025 are sorted by date and facility. Likely explains the lower compression ratio of the 2023 ZIP.
+- Trailing spaces in names (e.g. `"TOTAL DEMANDA "` in 2025) → `trim` in Silver.
+- Same code, different name across years: `CodigoDependencia = 1` is `"Arica"` in 2024 and `"Servicio de Salud Arica y Parinacota"` in 2025. Confirms D-002 (codes as keys) and the need for SCD in Gold.
