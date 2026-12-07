@@ -75,3 +75,18 @@ Key design decisions for this project, recorded as ADRs (Architecture Decision R
 - ✅ Idempotent: running the pipeline once or several times gives the same result. A bad load is fixed by simply re-running.
 - ✅ The table always matches the source files exactly.
 - ⚠️ Every run rewrites all years, including unchanged ones (2023, 2024). Acceptable at the current volume; to be revisited (partition overwrite or `MERGE`) if the data grows.
+
+## D-005: Load the Bronze table with full overwrite
+
+**Context:** The pipeline runs weekly and reads all available yearly files (2023, 2024, 2025). In a practice test, writing the same 2-row DataFrame twice with `append` produced 4 rows: `append` does not check whether rows already exist, so every run would duplicate the data and inflate visit counts without raising any error.
+
+**Decision:** Write the Bronze table with `mode("overwrite")`: each run replaces the whole table with the content of the source files.
+
+**Alternatives considered:**
+- **`append`:** simple, but not idempotent. Each weekly run would add another copy of every row (tested: 2 rows → 4 rows on the second run).
+- **Rewrite only new or changed data** (overwrite by year/partition, or `MERGE`): avoids rewriting unchanged years, but adds complexity and more ways to fail. Not justified at the current volume (~27M rows).
+
+**Consequences:**
+- ✅ Idempotent: running the pipeline once or several times gives the same result. A bad load is fixed by simply re-running.
+- ✅ The table always matches the source files exactly.
+- ⚠️ Every run rewrites all years, including unchanged ones (2023, 2024). Acceptable at the current volume; to be revisited (partition overwrite or `MERGE`) if the data grows.
